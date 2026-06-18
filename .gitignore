@@ -1,0 +1,9 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA (the Eclipse .classpath/.project/.settings files are tracked
+# intentionally; IntelliJ's project files are local-only)
+.idea/
+*.iml
+*.iws
+*.ipr
