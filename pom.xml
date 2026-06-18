@@ -44,10 +44,10 @@
     </description>
 
     <scm>
-        <connection>scm:svn:svn://svn.cs.ox.ac.uk/krr/2008/HermiT/trunk/</connection>
-        <developerConnection>scm:svn:svn://svn.cs.ox.ac.uk/krr/2008/HermiT/trunk/</developerConnection>
+        <connection>scm:git:https://github.com/henrietteharmse/hermit-reasoner.git</connection>
+        <developerConnection>scm:git:git@github.com:henrietteharmse/hermit-reasoner.git</developerConnection>
         <tag>HEAD</tag>
-        <url>svn://svn.cs.ox.ac.uk/krr/2008/HermiT/trunk/</url>
+        <url>https://github.com/henrietteharmse/hermit-reasoner</url>
     </scm>
 
     <licenses>
@@ -168,20 +168,20 @@
                     <timestampFormat>{0,date,dd-MM-yyyy HH:mm:ss}</timestampFormat>
                     <doCheck>false</doCheck>
                     <doUpdate>false</doUpdate>
-                    <providerImplementations>
-                        <svn>javasvn</svn>
-                    </providerImplementations>
+                    <shortRevisionLength>8</shortRevisionLength>
+                    <!-- Fall back to a literal revision instead of failing the build
+                         when no git metadata is available (e.g. building from a
+                         source archive or a CI checkout without history). -->
+                    <revisionOnScmFailure>unknown</revisionOnScmFailure>
                 </configuration>
                 <dependencies>
+                    <!-- HermiT is now hosted in git; use the git SCM provider so the
+                         build number is read from the local git repository rather than
+                         the long-retired Oxford Subversion server. -->
                     <dependency>
-                        <groupId>com.google.code.maven-scm-provider-svnjava</groupId>
-                        <artifactId>maven-scm-provider-svnjava</artifactId>
-                        <version>2.1.1</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>org.tmatesoft.svnkit</groupId>
-                        <artifactId>svnkit</artifactId>
-                        <version>1.8.5</version>
+                        <groupId>org.apache.maven.scm</groupId>
+                        <artifactId>maven-scm-provider-gitexe</artifactId>
+                        <version>1.9.4</version>
                     </dependency>
                 </dependencies>
             </plugin>
